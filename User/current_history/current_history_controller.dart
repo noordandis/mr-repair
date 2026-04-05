@@ -1,0 +1,26 @@
+import 'dart:convert';
+
+import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
+class History_c_Controller extends GetxController{
+
+  bool showProgress = false;
+
+  Future<void> current_history() async {
+    final url = Uri.parse('https://example.com/api/data');
+    final response = await http.get(url);
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      final serviceName = data['serviceName'];
+      final description = data['description'];
+    }  if (response.statusCode == 401) {
+      print("invalid_credentials");
+    }
+    if (response.statusCode == 500) {
+      print("could_not_create_token");
+    }
+    showProgress = false;
+
+  }
+}
